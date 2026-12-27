@@ -63,7 +63,7 @@ is in `/var/log/frutix-office-install.log`.
 To turn one off again, use `sudo systemctl disable --now` with the same units.
 
 The full [user guide](config/includes.chroot/usr/share/doc/frutix/README.md)
-(in Russian) is also installed at `/usr/share/doc/frutix/README.md`.
+is also installed at `/usr/share/doc/frutix/README.md`.
 
 ## Building the ISO
 

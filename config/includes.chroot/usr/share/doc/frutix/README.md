@@ -1,78 +1,80 @@
-# FRUTIX 1.0 «Citrus» — MATE
+# FRUTIX 1.0 "Citrus" — MATE
 
-FRUTIX — лёгкая система на базе Debian 13 (trixie) с рабочим столом MATE.
+FRUTIX is a lightweight system based on Debian 13 (trixie) with the MATE desktop.
 
-Мы **не решаем за вас**, какие службы вам нужны. Всё установлено,
-но часть служб по умолчанию **выключена**, чтобы не тратить память
-и не открывать лишних сетевых портов. Ниже — что выключено и как включить.
+We **don't decide for you** which services you need. Everything is installed,
+but some services are **off** by default, to save memory and avoid opening
+unnecessary network ports. This guide lists what is off and how to turn it on.
 
-## Что выключено по умолчанию
+## What is off by default
 
-| Возможность             | Службы                                                    | Пакеты                          |
-|-------------------------|-----------------------------------------------------------|---------------------------------|
-| Bluetooth               | `bluetooth.service`                                       | bluez, blueman                  |
-| Печать                  | `cups.service`, `cups.socket`, `cups.path`, `cups-browsed.service` | cups, cups-browsed, system-config-printer |
-| Поиск устройств в сети  | `avahi-daemon.service`, `avahi-daemon.socket`             | avahi-daemon                    |
-| 3G/4G/LTE-модемы        | `ModemManager.service`                                    | modemmanager                    |
-| Обновление прошивок     | `fwupd-refresh.timer` (`fwupd-refresh.service`)           | fwupd                           |
+| Feature                  | Services                                                  | Packages                        |
+|--------------------------|-----------------------------------------------------------|---------------------------------|
+| Bluetooth                | `bluetooth.service`                                       | bluez, blueman                  |
+| Printing                 | `cups.service`, `cups.socket`, `cups.path`, `cups-browsed.service` | cups, cups-browsed, system-config-printer |
+| Network device discovery | `avahi-daemon.service`, `avahi-daemon.socket`             | avahi-daemon                    |
+| 3G/4G/LTE modems         | `ModemManager.service`                                    | modemmanager                    |
+| Firmware updates         | `fwupd-refresh.timer` (`fwupd-refresh.service`)           | fwupd                           |
 
-Если при установке вы отметили нужный пункт на страницах «Bluetooth»,
-«Печать», «Модем» или «Прошивки» — служба уже включена.
-(Пункт «Печать» включает также Avahi — он нужен для поиска сетевых принтеров.)
+If you enabled a feature on the "Bluetooth", "Printing", "Mobile modem" or
+"Firmware updates" page during installation, its service is already on.
+(Enabling printing also turns on Avahi, which is needed to find network printers.)
 
-## Как включить службу
+## How to turn a service on
 
-Откройте терминал (Alacritty, Ctrl+Alt+T) и выполните нужную команду.
-`--now` означает «включить автозапуск и запустить прямо сейчас».
+Open a terminal (Alacritty, Ctrl+Alt+T) and run the command you need.
+`--now` means "start automatically at boot, and also start right now".
 
 **Bluetooth**
 
     sudo systemctl enable --now bluetooth.service
 
-После этого значок Bluetooth (blueman) появится при следующем входе;
-можно запустить сразу: «Меню → Параметры → Менеджер Bluetooth».
+The Bluetooth icon (blueman) will appear the next time you log in. To open it
+right away, go to System → Preferences → Hardware → Bluetooth Manager.
 
-**Печать (CUPS) и поиск принтеров в сети**
+**Printing (CUPS) and network printer discovery**
 
     sudo systemctl enable --now cups.socket cups.path cups.service
     sudo systemctl enable --now cups-browsed.service
     sudo systemctl enable --now avahi-daemon.socket avahi-daemon.service
 
-Принтеры настраиваются в «Меню → Администрирование → Параметры печати».
+Set up printers in System → Administration → Print Settings.
 
-**Мобильный модем**
+**Mobile modem**
 
     sudo systemctl enable --now ModemManager.service
 
-Подключение — через значок сети (NetworkManager) → «Мобильное широкополосное».
+To connect, click the network icon (NetworkManager) and choose your mobile
+broadband connection.
 
-**Проверка обновлений прошивок**
+**Checking for firmware updates**
 
     sudo systemctl enable --now fwupd-refresh.timer
     fwupdmgr get-updates
 
-## Как снова выключить
+## How to turn a service off again
 
-    sudo systemctl disable --now <служба>
+    sudo systemctl disable --now <service>
 
-Например: `sudo systemctl disable --now bluetooth.service`.
+For example: `sudo systemctl disable --now bluetooth.service`.
 
-## Как проверить состояние
+## How to check a service
 
     systemctl is-enabled bluetooth.service
     systemctl status bluetooth.service
 
-## Live-режим
+## Live mode
 
-В Live-сеансе службы тоже выключены. Их можно включить командой
-`sudo systemctl start <служба>` — до перезагрузки (изменения в Live не сохраняются).
+These services are off in the live session too. You can start one with
+`sudo systemctl start <service>`. It stays on until you reboot, because changes
+made in the live session are not saved.
 
-## Что ещё стоит знать
+## Good to know
 
-- Видеоплеер — **Celluloid** (графическая оболочка mpv) вместо VLC.
-- LibreOffice не входит в образ. Его можно выбрать в установщике на странице
-  «Офис» — тогда он скачается из интернета в конце установки (журнал:
-  `/var/log/frutix-office-install.log`). Установить позже:
+- The video player is **Celluloid** (a graphical interface for mpv) instead of VLC.
+- LibreOffice is not included in the image. You can select it on the "Office"
+  page of the installer, and it will be downloaded from the internet at the end
+  of the installation (log: `/var/log/frutix-office-install.log`). To install it later:
   `sudo apt install libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3`.
-- Источники пакетов: `/etc/apt/sources.list` (Debian trixie: main, contrib,
-  non-free, non-free-firmware).
+- Package sources are listed in `/etc/apt/sources.list` (Debian trixie: main,
+  contrib, non-free, non-free-firmware).
