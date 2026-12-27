@@ -28,3 +28,7 @@ theme='BlackMATE'
 [org.mate.applications-terminal]
 exec='alacritty'
 exec-arg='-e'
+
+# В Marco сочетание для терминала по умолчанию отключено ('disabled').
+[org.mate.Marco.global-keybindings]
+run-command-terminal='<Control><Alt>t'
