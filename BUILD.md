@@ -1,85 +1,88 @@
-# FRUTIX 1.0 «Citrus» — сборка MATE-редакции
+# FRUTIX 1.0 "Citrus" — building the MATE edition
 
-## Структура
+## Layout
 
 ```
-auto/config                     — параметры live-build (ядро сборки)
-auto/build, auto/clean          — обёртки lb build / lb clean
-config/archives/                — доп. репозитории (backports, приоритет 100)
+auto/config                     — live-build settings (the core of the build)
+auto/build, auto/clean          — wrappers for lb build / lb clean
+config/archives/                — extra repositories (backports, priority 100)
 config/package-lists/
-  base.list.chroot              — ядро системы, прошивки, сеть, звук, Xorg
-  services.list.chroot          — bluez, cups, avahi, modemmanager, fwupd (выключены)
-  mate.list.chroot              — MATE, перечислен вручную
+  base.list.chroot              — base system, firmware, network, sound, Xorg
+  services.list.chroot          — bluez, cups, avahi, modemmanager, fwupd (off by default)
+  mate.list.chroot              — MATE, listed package by package
   apps.list.chroot              — Firefox ESR, mpv + Celluloid, fastfetch
-  frutix-live.list.chroot       — user-setup, live-tools (без них нет пользователя user и автовхода)
-  installer.list.chroot         — Calamares (только Live)
-  installer-*.list.binary       — grub-pc / grub-efi+shim / LUKS в /pool на ISO (офлайн-установка);
-                                  BIOS и UEFI в разных файлах — grub-pc конфликтует с grub-efi-amd64
+  frutix-live.list.chroot       — user-setup, live-tools (without them there is no live user or autologin)
+  installer.list.chroot         — Calamares (live session only)
+  installer-*.list.binary       — grub-pc / grub-efi+shim / LUKS in /pool on the ISO (offline install);
+                                  BIOS and UEFI are in separate files because grub-pc conflicts with grub-efi-amd64
 config/hooks/normal/
-  0100-frutix-disable-services  — systemctl disable для «тяжёлых» служб
+  0100-frutix-disable-services  — runs systemctl disable for the heavier services
   0200-frutix-branding          — /etc/issue
-  0300-frutix-dark-theme        — перекомпиляция схем GSettings (тёмная тема)
-  0310-frutix-terminal          — Alacritty как терминал по умолчанию
-  9900-frutix-sanity-check      — проверка образа: нет user-setup, ядра, MATE,
-                                  Calamares и т.п. → сборка падает с понятной ошибкой
+  0300-frutix-dark-theme        — recompiles the GSettings schemas (dark theme)
+  0310-frutix-terminal          — makes Alacritty the default terminal
+  9900-frutix-sanity-check      — checks the image: if user-setup, the kernel, MATE, Calamares
+                                  etc. are missing, the build stops with a clear error
 config/includes.chroot/
-  etc/calamares/                — settings.conf, модули, брендинг frutix
-  usr/share/calamares/helpers/  — sources.list установленной системы (+contrib, non-free)
-  usr/share/applications/       — ярлык «Установить FRUTIX»
-  usr/share/doc/frutix/README.md — README для пользователя
-config/bootloaders/             — GRUB (UEFI) и syslinux (BIOS) с пунктами «FRUTIX»
-branding-src/frutix-logo.svg    — исходник логотипа
+  etc/calamares/                — settings.conf, modules, frutix branding
+  usr/share/calamares/helpers/  — sources.list of the installed system (+contrib, non-free), LibreOffice download
+  usr/share/applications/       — "Install FRUTIX" launcher
+  usr/share/doc/frutix/README.md — user guide
+config/bootloaders/             — GRUB (UEFI) and syslinux (BIOS) with FRUTIX entries
+branding-src/frutix-logo.svg    — logo source
 ```
 
-## Сборка
+## Building
 
-    sudo lb clean     # кэш пакетов сохраняется; с --purge удаляется и он
+    sudo lb clean     # keeps the package cache; add --purge to delete it too
     sudo lb config
     sudo lb build
 
-> Упавшую сборку **не продолжайте** голым `lb build`: при `--cache true` live-build
-> может восстановить bootstrap из `cache/` поверх готового `chroot/` и собрать
-> образ из пустой системы. Всегда начинайте с `lb clean`.
+> **Do not resume** a failed build with `lb build` alone: with `--cache true`,
+> live-build can restore the bootstrap from `cache/` over the finished `chroot/`
+> and build an image of an empty system. Always start again from `lb clean`.
 
-Результат: `frutix-1.0-citrus-mate-amd64.hybrid.iso`, лог — `build.log`.
+The result is `frutix-1.0-citrus-mate-amd64.hybrid.iso`; the log is `build.log`.
 
-> `--distribution trixie` — это кодовое имя Debian-основы, а не имя FRUTIX.
-> Имя «FRUTIX 1.0 Citrus» задано через `--iso-*`, `--image-name`, брендинг
-> Calamares и шаблоны загрузчика.
+> `--distribution trixie` is the codename of the Debian base, not the name of FRUTIX.
+> The name "FRUTIX 1.0 Citrus" is set by `--iso-*`, `--image-name`, the Calamares
+> branding and the bootloader templates.
 
-## Как работает выбор служб в установщике
+## How the installer's service choices work
 
-1. Хук сборки отключает службы → в squashfs они выключены.
-2. Calamares показывает 5 страниц `packagechooser` (Bluetooth, Печать, Модем,
-   Прошивки, Офис), `method: legacy` → выбор пишется в GlobalStorage как
-   `packagechooser_<id>` = `<id>` или `none`.
-3. `contextualprocess` по этим ключам делает `systemctl enable …` в целевой системе;
-   LibreOffice, если выбран, скачивает `contextualprocess@officeinstall` в конце установки.
-4. `packages` удаляет live-пакеты, `calamares` и `calamares-settings-debian`;
-   `shellprocess@cleanup` удаляет `/etc/calamares` и делает `apt-get autoremove`.
+1. A build hook disables the services, so they are off in the squashfs.
+2. Calamares shows 5 `packagechooser` pages (Bluetooth, Printing, Mobile modem,
+   Firmware updates, Office) with `method: legacy`. Each choice is saved in
+   GlobalStorage as `packagechooser_<id>` = `<id>` or `none`.
+3. `contextualprocess` reads these keys and runs `systemctl enable …` in the target
+   system. If LibreOffice was selected, `contextualprocess@officeinstall` downloads
+   it at the end of the installation.
+4. `packages` removes the live packages, `calamares` and `calamares-settings-debian`;
+   `shellprocess@cleanup` removes `/etc/calamares` and runs `apt-get autoremove`.
 
-## Тестирование
+## Testing
 
-Команды для запуска образа в QEMU — в [README.md](README.md#testing-in-qemu).
+See [README.md](README.md#testing-in-qemu) for the commands to run the image in QEMU.
 
-Без `/dev/kvm` QEMU работает очень медленно: `sudo modprobe kvm_intel`
-(или `kvm_amd`) и `sudo adduser $USER kvm`.
+QEMU is very slow without `/dev/kvm`. To enable it, run `sudo modprobe kvm_intel`
+(or `kvm_amd`) and `sudo adduser $USER kvm`.
 
-### Чек-лист
+### Checklist
 
-- [ ] Меню загрузки показывает «FRUTIX 1.0 Citrus», а не «Debian» (UEFI и BIOS)
-- [ ] Live загружается в MATE, есть сеть и звук
+- [ ] The boot menu says "FRUTIX 1.0 Citrus", not "Debian" (UEFI and BIOS)
+- [ ] The live session boots to MATE, with working network and sound
 - [ ] `systemctl is-enabled bluetooth cups avahi-daemon ModemManager` → disabled
-- [ ] Calamares запускается с ярлыка, брендинг FRUTIX, 5 страниц выбора (4 службы и офис)
-- [ ] Установка завершается без ошибок (лог: `/root/.cache/calamares/session.log`
-      в Live, `/var/log/installer/` в цели)
-- [ ] Выбран Bluetooth → в установленной системе `systemctl is-enabled bluetooth` = enabled
-- [ ] Не выбран → disabled (проверить и печать/модем/fwupd)
-- [ ] `dpkg -l calamares calamares-settings-debian` → не установлены, `/etc/calamares` нет
-- [ ] GRUB установленной системы называется FRUTIX
-- [ ] Железо: Wi-Fi, звук, сон/пробуждение, яркость
+- [ ] Calamares starts from the launcher, with FRUTIX branding and 5 choice pages (4 services and office)
+- [ ] Installation finishes without errors (log: `/root/.cache/calamares/session.log`
+      in the live session, `/var/log/installer/` in the target)
+- [ ] Bluetooth selected → `systemctl is-enabled bluetooth` = enabled in the installed system
+- [ ] Not selected → disabled (also check printing, modem and fwupd)
+- [ ] `dpkg -l calamares calamares-settings-debian` → not installed, and `/etc/calamares` is gone
+- [ ] The installed system's GRUB entry is called FRUTIX
+- [ ] Hardware: Wi-Fi, sound, suspend/resume, brightness
 
-## Добавление других DE (XFCE, LXQt, i3, Sway)
+## Adding other desktops (XFCE, LXQt, i3, Sway)
 
-Скопировать проект, заменить `mate.list.chroot` на свой список DE и
-поправить `displaymanager.conf`/greeter. Хуки, Calamares и загрузчик общие.
+Copy the project, replace `mate.list.chroot` with a package list for the new desktop,
+and adjust `displaymanager.conf` and the greeter. The sanity check and the theme and
+terminal hooks contain MATE-specific parts that need changing too. The rest of the
+hooks, Calamares and the bootloader are shared.

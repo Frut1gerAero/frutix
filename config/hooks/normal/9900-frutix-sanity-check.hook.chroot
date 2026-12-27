@@ -2,35 +2,35 @@
 set -e
 
 FAIL=0
-err() { echo "FRUTIX ОШИБКА: $*" >&2; FAIL=1; }
+err() { echo "FRUTIX ERROR: $*" >&2; FAIL=1; }
 
 for pkg in live-boot live-config live-config-systemd user-setup sudo \
            lightdm lightdm-gtk-greeter mate-session-manager mate-panel caja \
            xserver-xorg-core network-manager \
            calamares calamares-settings-debian fastfetch alacritty; do
 	dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q '^install ok installed$' \
-		|| err "не установлен пакет $pkg"
+		|| err "package $pkg is not installed"
 done
 
 dpkg-query -W -f='${Status}' mate-terminal 2>/dev/null | grep -q '^install ok installed$' \
-	&& err "установлен mate-terminal (кто-то потянул его зависимостью)"
+	&& err "mate-terminal is installed (pulled in as a dependency)"
 [ "$(readlink -f /usr/bin/x-terminal-emulator)" = /usr/bin/alacritty ] \
-	|| err "x-terminal-emulator указывает не на alacritty"
+	|| err "x-terminal-emulator does not point to alacritty"
 
-ls /boot/vmlinuz-* >/dev/null 2>&1 || err "нет ядра в /boot"
+ls /boot/vmlinuz-* >/dev/null 2>&1 || err "no kernel in /boot"
 
 grep -qE '^#?autologin-user=' /etc/lightdm/lightdm.conf 2>/dev/null \
-	|| err "в /etc/lightdm/lightdm.conf нет строки autologin-user= — live-config не включит автовход"
+	|| err "no autologin-user= line in /etc/lightdm/lightdm.conf, so live-config cannot enable autologin"
 
-[ -f /usr/share/xsessions/mate.desktop ] || err "нет /usr/share/xsessions/mate.desktop"
+[ -f /usr/share/xsessions/mate.desktop ] || err "/usr/share/xsessions/mate.desktop is missing"
 
-[ -f /etc/calamares/settings.conf ] || err "нет /etc/calamares/settings.conf"
-[ -f /etc/calamares/branding/frutix/branding.desc ] || err "нет брендинга Calamares"
-[ -f /usr/share/frutix/fastfetch-logo.txt ] || err "нет логотипа fastfetch"
-[ -f /etc/xdg/fastfetch/config.jsonc ] || err "нет конфига fastfetch"
+[ -f /etc/calamares/settings.conf ] || err "/etc/calamares/settings.conf is missing"
+[ -f /etc/calamares/branding/frutix/branding.desc ] || err "Calamares branding is missing"
+[ -f /usr/share/frutix/fastfetch-logo.txt ] || err "fastfetch logo is missing"
+[ -f /etc/xdg/fastfetch/config.jsonc ] || err "fastfetch config is missing"
 
 if [ "$FAIL" -ne 0 ]; then
-	echo "FRUTIX: проверка образа не пройдена, сборка остановлена." >&2
+	echo "FRUTIX: image check failed, build stopped." >&2
 	exit 1
 fi
-echo "FRUTIX: проверка образа пройдена."
+echo "FRUTIX: image check passed."

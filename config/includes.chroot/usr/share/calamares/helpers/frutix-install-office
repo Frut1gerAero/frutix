@@ -18,14 +18,14 @@ if [ -n "$LANG_CODE" ] && [ "$LANG_CODE" != "en" ] && [ "$LANG_CODE" != "C" ]; t
 fi
 
 {
-    echo "== $(date) FRUTIX: установка LibreOffice: $PKGS"
+    echo "== $(date) FRUTIX: installing LibreOffice: $PKGS"
     if chroot "$CHROOT" apt-get update \
        && chroot "$CHROOT" env DEBIAN_FRONTEND=noninteractive \
             apt-get install -y --no-install-recommends $PKGS; then
         echo "== OK"
     else
-        echo "== ОШИБКА: LibreOffice не установлен (нет сети?)."
-        echo "   Установить позже: sudo apt install $PKGS"
+        echo "== ERROR: LibreOffice was not installed (no network?)."
+        echo "   To install it later: sudo apt install $PKGS"
     fi
     chroot "$CHROOT" apt-get clean
 } > "$LOG" 2>&1

@@ -19,6 +19,6 @@ for unit in $UNITS; do
 		echo "FRUTIX: disable $unit"
 		systemctl disable "$unit" || true
 	else
-		echo "FRUTIX: $unit не найден, пропускаю"
+		echo "FRUTIX: $unit not found, skipping"
 	fi
 done

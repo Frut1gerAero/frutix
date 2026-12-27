@@ -102,7 +102,7 @@ without it, drop `-enable-kvm -cpu host` and expect it to be very slow.
 | `config/bootloaders/`     | GRUB and syslinux menus                             |
 | `branding-src/`           | logo source and rendering script                    |
 
-[BUILD.md](BUILD.md) (in Russian) covers the build and the test checklist in more detail.
+[BUILD.md](BUILD.md) covers the build and the test checklist in more detail.
 
 ## Status
 
