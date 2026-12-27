@@ -1,0 +1,3 @@
+# ===== FRUTIX: пакеты в /pool на ISO — для установки с шифрованием (LUKS) =====
+cryptsetup-initramfs
+keyutils

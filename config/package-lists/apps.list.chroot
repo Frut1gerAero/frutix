@@ -1,0 +1,11 @@
+# ===== FRUTIX: приложения =====
+# Убраны: GIMP, Thunderbird, LibreOffice. VLC заменён на mpv + Celluloid.
+# Файловый менеджер caja и редактор pluma — из mate.list.chroot.
+
+firefox-esr
+
+mpv
+celluloid
+
+# Информация о системе в терминале (логотип FRUTIX — /usr/share/frutix/fastfetch-logo.txt)
+fastfetch

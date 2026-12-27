@@ -1,0 +1,11 @@
+# ===== FRUTIX: установщик Calamares (только в Live, удаляется после установки) =====
+calamares
+calamares-settings-debian
+# утилиты для разметки, которые Calamares использует
+e2fsprogs
+btrfs-progs
+cryptsetup
+os-prober
+rsync
+# unpackfs распаковывает filesystem.squashfs через unsquashfs (у calamares это только Recommends)
+squashfs-tools

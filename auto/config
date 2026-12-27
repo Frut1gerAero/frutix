@@ -1,0 +1,38 @@
+#!/bin/sh
+# FRUTIX 1.0 "Citrus" — MATE edition. Конфигурация live-build.
+#
+# ВНИМАНИЕ: --distribution — это кодовое имя ДЕБИАНА, с которого собирается
+# система (trixie = Debian 13), а не имя нашего дистрибутива. Имя FRUTIX
+# задаётся через --iso-*, --image-name, брендинг Calamares и загрузчика.
+set -e
+
+lb config noauto \
+	--mode debian \
+	--system live \
+	--distribution trixie \
+	--architecture amd64 \
+	--archive-areas "main contrib non-free non-free-firmware" \
+	--parent-archive-areas "main contrib non-free non-free-firmware" \
+	--mirror-bootstrap "http://deb.debian.org/debian/" \
+	--mirror-chroot "http://deb.debian.org/debian/" \
+	--mirror-binary "http://deb.debian.org/debian/" \
+	--mirror-chroot-security "http://security.debian.org/debian-security/" \
+	--mirror-binary-security "http://security.debian.org/debian-security/" \
+	--security true \
+	--updates true \
+	--debian-installer none \
+	--apt-recommends false \
+	--apt-options "--yes -o Acquire::Retries=5 --no-install-recommends" \
+	--firmware-chroot false \
+	--firmware-binary false \
+	--linux-flavours amd64 \
+	--binary-images iso-hybrid \
+	--bootloaders "syslinux,grub-efi" \
+	--memtest none \
+	--iso-application "FRUTIX" \
+	--iso-publisher "FRUTIX Project" \
+	--iso-volume "FRUTIX 1.0" \
+	--image-name "frutix-1.0-citrus-mate" \
+	--bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 keyboard-layouts=us" \
+	--cache true \
+	"${@}"

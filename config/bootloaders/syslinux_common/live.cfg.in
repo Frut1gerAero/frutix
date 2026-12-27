@@ -1,0 +1,18 @@
+label live-@FLAVOUR@
+	menu label ^FRUTIX 1.0 Citrus - Live (MATE)
+	menu default
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@
+
+label live-@FLAVOUR@-failsafe
+	menu label FRUTIX 1.0 Citrus - Live (fail-safe mode)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE_FAILSAFE@
+
+label live-@FLAVOUR@-toram
+	menu label FRUTIX 1.0 Citrus - Live (^to RAM)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ toram

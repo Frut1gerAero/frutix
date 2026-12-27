@@ -1,0 +1,5 @@
+# ===== FRUTIX: пакеты в /pool на ISO — загрузчик для BIOS =====
+# Calamares (bootloader-config) ставит в цель `grub-pc` из репозитория на ISO.
+# grub-pc конфликтует с grub-efi-amd64, поэтому они в РАЗНЫХ файлах:
+# live-build скачивает каждый *.list.binary отдельным apt-get.
+grub-pc

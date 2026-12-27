@@ -1,0 +1,48 @@
+#!/bin/sh
+# FRUTIX: проверка образа перед упаковкой.
+# Если чего-то критичного нет — сборка ПАДАЕТ здесь с понятной ошибкой,
+# а не выпускает ISO, в котором, например, не работает автовход.
+set -e
+
+FAIL=0
+err() { echo "FRUTIX ОШИБКА: $*" >&2; FAIL=1; }
+
+# Пакеты, без которых Live-сеанс или установка не работают.
+# (Многие из них — лишь Recommends и при --no-install-recommends
+#  сами не ставятся, см. frutix-live.list.chroot.)
+for pkg in live-boot live-config live-config-systemd user-setup sudo \
+           lightdm lightdm-gtk-greeter mate-session-manager mate-panel caja \
+           xserver-xorg-core network-manager \
+           calamares calamares-settings-debian fastfetch alacritty; do
+	dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q '^install ok installed$' \
+		|| err "не установлен пакет $pkg"
+done
+
+# Терминал — Alacritty, MATE Terminal в образ попасть не должен.
+dpkg-query -W -f='${Status}' mate-terminal 2>/dev/null | grep -q '^install ok installed$' \
+	&& err "установлен mate-terminal (кто-то потянул его зависимостью)"
+[ "$(readlink -f /usr/bin/x-terminal-emulator)" = /usr/bin/alacritty ] \
+	|| err "x-terminal-emulator указывает не на alacritty"
+
+# Ядро должно быть на месте.
+ls /boot/vmlinuz-* >/dev/null 2>&1 || err "нет ядра в /boot"
+
+# live-config включает автовход, раскомментируя эти строки в lightdm.conf.
+# Если их там нет — автовход молча не сработает.
+grep -qE '^#?autologin-user=' /etc/lightdm/lightdm.conf 2>/dev/null \
+	|| err "в /etc/lightdm/lightdm.conf нет строки autologin-user= — live-config не включит автовход"
+
+# Сессия MATE должна быть видна LightDM.
+[ -f /usr/share/xsessions/mate.desktop ] || err "нет /usr/share/xsessions/mate.desktop"
+
+# Наши файлы установщика.
+[ -f /etc/calamares/settings.conf ] || err "нет /etc/calamares/settings.conf"
+[ -f /etc/calamares/branding/frutix/branding.desc ] || err "нет брендинга Calamares"
+[ -f /usr/share/frutix/fastfetch-logo.txt ] || err "нет логотипа fastfetch"
+[ -f /etc/xdg/fastfetch/config.jsonc ] || err "нет конфига fastfetch"
+
+if [ "$FAIL" -ne 0 ]; then
+	echo "FRUTIX: проверка образа не пройдена, сборка остановлена." >&2
+	exit 1
+fi
+echo "FRUTIX: проверка образа пройдена."

@@ -1,0 +1,74 @@
+# ===== FRUTIX: базовая система =====
+# Ядро (linux-image-amd64) и live-boot/live-config live-build добавляет сам.
+
+# --- Система ---
+systemd-sysv
+sudo
+locales
+tzdata
+console-setup
+keyboard-configuration
+bash-completion
+dbus-x11
+polkitd
+pkexec
+
+# --- Прошивки и микрокод (вместо --firmware-chroot, который тащит ВСЕ прошивки) ---
+firmware-linux-free
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+
+# --- Сеть ---
+network-manager
+network-manager-gnome
+wpasupplicant
+ca-certificates
+
+# --- Звук (PipeWire) ---
+pipewire
+pipewire-audio
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+
+# --- Графика ---
+xserver-xorg
+xserver-xorg-input-libinput
+x11-xserver-utils
+mesa-vulkan-drivers
+libgl1-mesa-dri
+
+# --- Файловые системы и носители ---
+udisks2
+gvfs
+gvfs-backends
+dosfstools
+exfatprogs
+ntfs-3g
+
+# --- Базовые утилиты ---
+less
+nano
+curl
+wget
+file
+unzip
+psmisc
+pciutils
+usbutils
+xdg-user-dirs
+xdg-utils
+
+# --- Шрифты ---
+fonts-dejavu-core
+fonts-liberation2
+

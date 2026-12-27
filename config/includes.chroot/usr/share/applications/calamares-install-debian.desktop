@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install FRUTIX
+Name[ru]=Установить FRUTIX
+GenericName=System Installer
+GenericName[ru]=Установщик системы
+Comment=Install FRUTIX to this computer
+Comment[ru]=Установить FRUTIX на этот компьютер
+Exec=calamares-install-debian
+Keywords=calamares;system;install;frutix;installer
+Icon=calamares
+Terminal=false
+Categories=Qt;System;
+StartupWMClass=calamares
+StartupNotify=true

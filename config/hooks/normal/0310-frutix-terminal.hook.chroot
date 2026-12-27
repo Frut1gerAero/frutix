@@ -1,0 +1,9 @@
+#!/bin/sh
+# FRUTIX: Alacritty — x-terminal-emulator по умолчанию (на случай, если в
+# образ всё же попадёт другой терминал с более высоким приоритетом).
+set -e
+if [ -x /usr/bin/alacritty ]; then
+	update-alternatives --list x-terminal-emulator 2>/dev/null | grep -qx /usr/bin/alacritty \
+		|| update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/bin/alacritty 40
+	update-alternatives --set x-terminal-emulator /usr/bin/alacritty
+fi

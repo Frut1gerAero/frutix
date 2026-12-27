@@ -1,0 +1,46 @@
+# ===== FRUTIX: рабочий стол MATE =====
+# task-mate-desktop не используем. ВАЖНО: mate-desktop-environment-extra(s)
+# при --no-install-recommends не ставит НИЧЕГО (всё содержимое у него в
+# Recommends), поэтому нужные компоненты перечислены явно.
+
+# Ядро MATE. Метапакет mate-desktop-environment-core НЕ используем: он жёстко
+# зависит от mate-terminal, а терминал в FRUTIX — Alacritty. Поэтому его
+# Depends перечислены явно (без mate-terminal).
+mate-desktop
+mate-session-manager
+mate-settings-daemon
+mate-panel
+mate-polkit
+marco
+caja
+mate-themes
+mate-icon-theme
+fonts-cantarell
+dconf-gsettings-backend
+
+# Терминал (вместо MATE Terminal). Назначается терминалом по умолчанию в
+# 30_frutix-dark.gschema.override (Ctrl+Alt+T, «Открыть в терминале» в Caja)
+# и в x-terminal-emulator (хук 0310).
+alacritty
+mate-control-center
+mate-menus
+mate-applets
+mate-notification-daemon
+
+# Полезные «extra»-компоненты
+mate-media
+mate-power-manager
+mate-screensaver
+mate-system-monitor
+mate-utils
+mate-calc
+mozo
+pluma
+atril
+eom
+engrampa
+caja-open-terminal
+
+# Вход в систему
+lightdm
+lightdm-gtk-greeter

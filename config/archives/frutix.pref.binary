@@ -1,0 +1,4 @@
+# backports подключены, но ничего не ставится оттуда без явного запроса
+Package: *
+Pin: release n=trixie-backports
+Pin-Priority: 100

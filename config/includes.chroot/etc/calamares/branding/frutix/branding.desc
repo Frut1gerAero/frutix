@@ -1,0 +1,41 @@
+---
+componentName:   frutix
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+
+strings:
+    productName:         FRUTIX
+    shortProductName:    FRUTIX
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       FRUTIX 1.0 "Citrus"
+    shortVersionedName:  FRUTIX 1.0
+    # Используется как GRUB_DISTRIBUTOR и имя каталога в EFI-разделе
+    bootloaderEntryName: FRUTIX
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "frutix-logo.png"
+    productIcon:         "frutix-logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#2E2A24"
+   SidebarText:              "#F3FAD8"
+   SidebarTextCurrent:       "#2E2A24"
+   SidebarBackgroundCurrent: "#A8D84A"

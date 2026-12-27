@@ -1,0 +1,27 @@
+#!/bin/sh
+# FRUTIX: отключаем автозапуск «тяжёлых» служб для экономии памяти.
+# Пакеты НЕ удаляются — пользователь включает нужное галочкой в установщике
+# или вручную (см. /usr/share/doc/frutix/README.md).
+set -e
+
+UNITS="
+bluetooth.service
+cups.service
+cups.socket
+cups.path
+cups-browsed.service
+avahi-daemon.service
+avahi-daemon.socket
+ModemManager.service
+fwupd-refresh.service
+fwupd-refresh.timer
+"
+
+for unit in $UNITS; do
+	if systemctl list-unit-files --no-legend "$unit" 2>/dev/null | grep -q "^$unit"; then
+		echo "FRUTIX: disable $unit"
+		systemctl disable "$unit" || true
+	else
+		echo "FRUTIX: $unit не найден, пропускаю"
+	fi
+done
