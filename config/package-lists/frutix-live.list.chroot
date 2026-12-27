@@ -1,6 +1,2 @@
-# ===== FRUTIX: то, без чего не работает Live-сеанс =====
-# Это Recommends пакета live-config. При --no-install-recommends они НЕ ставятся
-# сами, и тогда live-config не создаёт пользователя `user` (компонент
-# 0030-user-setup молча выходит без пакета user-setup) → нет автовхода в MATE.
 user-setup
 live-tools

@@ -1,9 +1,4 @@
 #!/bin/sh
-# FRUTIX 1.0 "Citrus" — MATE edition. Конфигурация live-build.
-#
-# ВНИМАНИЕ: --distribution — это кодовое имя ДЕБИАНА, с которого собирается
-# система (trixie = Debian 13), а не имя нашего дистрибутива. Имя FRUTIX
-# задаётся через --iso-*, --image-name, брендинг Calamares и загрузчика.
 set -e
 
 lb config noauto \

@@ -1,23 +1,15 @@
 #!/bin/sh
-#
-# FRUTIX: скачивает и ставит LibreOffice в целевую систему (вызывается из
-# contextualprocess@office). Никогда не валит установку: при ошибке пишет
-# лог и выходит с 0.
-#
 CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
 LOG="$CHROOT/var/log/frutix-office-install.log"
 PKGS="libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3"
 
 [ -n "$CHROOT" ] && [ -d "$CHROOT/etc" ] || { echo "target root not found"; exit 0; }
 
-# В образе /etc/resolv.conf пустой, а /run цели — чистый tmpfs, поэтому
-# на время загрузки даём цели DNS live-системы, потом возвращаем как было.
 RESOLV="$CHROOT/etc/resolv.conf"
 RESOLV_BAK="$CHROOT/etc/resolv.conf.frutix-bak"
 if [ -e "$RESOLV" ] || [ -L "$RESOLV" ]; then mv "$RESOLV" "$RESOLV_BAK"; fi
 cp -L /etc/resolv.conf "$RESOLV" 2>/dev/null || true
 
-# Перевод интерфейса LibreOffice под выбранную в установщике локаль, если есть
 LANG_CODE=$(sed -n 's/^LANG=\"\{0,1\}\([a-z]*\).*/\1/p' "$CHROOT/etc/default/locale" 2>/dev/null | head -n1)
 if [ -n "$LANG_CODE" ] && [ "$LANG_CODE" != "en" ] && [ "$LANG_CODE" != "C" ]; then
     if chroot "$CHROOT" apt-cache show "libreoffice-l10n-$LANG_CODE" >/dev/null 2>&1; then
@@ -38,7 +30,6 @@ fi
     chroot "$CHROOT" apt-get clean
 } > "$LOG" 2>&1
 
-# После apt-get update в цели появятся свежие списки пакетов — это нормально.
 rm -f "$RESOLV"
 if [ -e "$RESOLV_BAK" ] || [ -L "$RESOLV_BAK" ]; then mv "$RESOLV_BAK" "$RESOLV"; fi
 

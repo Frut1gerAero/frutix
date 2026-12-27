@@ -1,4 +1,3 @@
-/* FRUTIX: экран во время установки — логотип и название */
 import QtQuick 2.0;
 import calamares.slideshow 1.0;
 

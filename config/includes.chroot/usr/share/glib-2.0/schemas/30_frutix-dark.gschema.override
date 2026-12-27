@@ -1,9 +1,3 @@
-# FRUTIX: тёмная тема MATE по умолчанию.
-# Имя файла (30_) важно: оверрайды применяются по алфавиту, и этот должен идти
-# после 20_mate-debian.gschema.override, где Debian ставит светлую Menta.
-# Значения повторяют метатему BlackMATE (/usr/share/themes/BlackMATE/index.theme).
-# Пользователь меняет тему как обычно: Центр управления → Внешний вид.
-
 [org.mate.interface]
 gtk-theme='BlackMATE'
 icon-theme='mate'
@@ -14,7 +8,6 @@ theme='BlackMATE'
 [org.mate.NotificationDaemon]
 theme='coco'
 
-# Для GTK-приложений, читающих настройки GNOME (в т.ч. GTK4/libadwaita)
 [org.gnome.desktop.interface:MATE]
 gtk-theme='BlackMATE'
 icon-theme='mate'
@@ -23,12 +16,9 @@ color-scheme='prefer-dark'
 [org.gnome.desktop.wm.preferences:MATE]
 theme='BlackMATE'
 
-# Терминал по умолчанию — Alacritty (Ctrl+Alt+T, «Открыть в терминале» в Caja,
-# пункты меню с Terminal=true).
 [org.mate.applications-terminal]
 exec='alacritty'
 exec-arg='-e'
 
-# В Marco сочетание для терминала по умолчанию отключено ('disabled').
 [org.mate.Marco.global-keybindings]
 run-command-terminal='<Control><Alt>t'

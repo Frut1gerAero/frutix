@@ -1,11 +1,7 @@
-# ===== FRUTIX: службы, которые УСТАНОВЛЕНЫ, но ВЫКЛЮЧЕНЫ по умолчанию =====
-# Включаются галочками в установщике (packagechooser) или вручную — см. README.
-
 # Bluetooth
 bluez
 blueman
 
-# Печать и поиск принтеров в сети
 cups
 cups-browsed
 cups-filters
@@ -13,8 +9,6 @@ system-config-printer
 printer-driver-gutenprint
 avahi-daemon
 
-# Мобильные модемы (3G/4G/LTE)
 modemmanager
 
-# Обновление прошивок устройств (LVFS)
 fwupd

@@ -15,7 +15,6 @@ strings:
     shortVersion:        1.0
     versionedName:       FRUTIX 1.0 "Citrus"
     shortVersionedName:  FRUTIX 1.0
-    # Используется как GRUB_DISTRIBUTOR и имя каталога в EFI-разделе
     bootloaderEntryName: FRUTIX
     productUrl:          ""
     supportUrl:          ""

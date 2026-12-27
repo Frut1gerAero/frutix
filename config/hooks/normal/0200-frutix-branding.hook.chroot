@@ -1,7 +1,5 @@
 #!/bin/sh
-# FRUTIX: имя системы в /etc/issue.
 set -e
 
 printf 'FRUTIX 1.0 "Citrus" \\n \\l\n\n' > /etc/issue
 echo 'FRUTIX 1.0 "Citrus"' > /etc/issue.net
-

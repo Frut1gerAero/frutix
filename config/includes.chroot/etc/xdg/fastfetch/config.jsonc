@@ -1,5 +1,3 @@
-// FRUTIX: общесистемный конфиг fastfetch.
-// Свой конфиг пользователя (~/.config/fastfetch/config.jsonc) имеет приоритет.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {

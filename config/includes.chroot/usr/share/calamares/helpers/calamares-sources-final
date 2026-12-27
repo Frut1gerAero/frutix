@@ -1,20 +1,13 @@
 #!/bin/sh
-#
-# FRUTIX: финальный sources.list установленной системы
-# (замена версии из calamares-settings-debian: добавлены contrib и non-free).
-#
 CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
 RELEASE="trixie"
 AREAS="main contrib non-free non-free-firmware"
 
 cat << EOT > $CHROOT/etc/apt/sources.list
-# FRUTIX 1.0 "Citrus" основан на Debian 13 ($RELEASE).
-# См. https://wiki.debian.org/SourcesList
 deb http://deb.debian.org/debian $RELEASE $AREAS
 deb http://deb.debian.org/debian $RELEASE-updates $AREAS
 deb http://security.debian.org/debian-security/ $RELEASE-security $AREAS
 
-# Backports — более новые версии отдельных программ
 #deb http://deb.debian.org/debian $RELEASE-backports $AREAS
 EOT
 
