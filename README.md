@@ -104,6 +104,6 @@ without it, drop `-enable-kvm -cpu host` and expect it to be very slow.
 
 [BUILD.md](BUILD.md) covers the build and the test checklist in more detail.
 
-## Status
+## P.S.
 
-MATE is the first edition. XFCE, LXQt, i3 and Sway editions are planned.
+MATE is the first edition. LXDE and XFCE editions are planned.
