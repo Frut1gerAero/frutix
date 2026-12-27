@@ -10,7 +10,7 @@ config/package-lists/
   base.list.chroot              — ядро системы, прошивки, сеть, звук, Xorg
   services.list.chroot          — bluez, cups, avahi, modemmanager, fwupd (выключены)
   mate.list.chroot              — MATE, перечислен вручную
-  apps.list.chroot              — Firefox ESR, LibreOffice (3 модуля), mpv + Celluloid
+  apps.list.chroot              — Firefox ESR, mpv + Celluloid, fastfetch
   frutix-live.list.chroot       — user-setup, live-tools (без них нет пользователя user и автовхода)
   installer.list.chroot         — Calamares (только Live)
   installer-*.list.binary       — grub-pc / grub-efi+shim / LUKS в /pool на ISO (офлайн-установка);
@@ -18,6 +18,8 @@ config/package-lists/
 config/hooks/normal/
   0100-frutix-disable-services  — systemctl disable для «тяжёлых» служб
   0200-frutix-branding          — /etc/issue
+  0300-frutix-dark-theme        — перекомпиляция схем GSettings (тёмная тема)
+  0310-frutix-terminal          — Alacritty как терминал по умолчанию
   9900-frutix-sanity-check      — проверка образа: нет user-setup, ядра, MATE,
                                   Calamares и т.п. → сборка падает с понятной ошибкой
 config/includes.chroot/
@@ -48,10 +50,11 @@ branding-src/frutix-logo.svg    — исходник логотипа
 ## Как работает выбор служб в установщике
 
 1. Хук сборки отключает службы → в squashfs они выключены.
-2. Calamares показывает 4 страницы `packagechooser` (Bluetooth, Печать, Модем,
-   Прошивки), `method: legacy` → выбор пишется в GlobalStorage как
+2. Calamares показывает 5 страниц `packagechooser` (Bluetooth, Печать, Модем,
+   Прошивки, Офис), `method: legacy` → выбор пишется в GlobalStorage как
    `packagechooser_<id>` = `<id>` или `none`.
-3. `contextualprocess` по этим ключам делает `systemctl enable …` в целевой системе.
+3. `contextualprocess` по этим ключам делает `systemctl enable …` в целевой системе;
+   LibreOffice, если выбран, скачивает `contextualprocess@officeinstall` в конце установки.
 4. `packages` удаляет live-пакеты, `calamares` и `calamares-settings-debian`;
    `shellprocess@cleanup` удаляет `/etc/calamares` и делает `apt-get autoremove`.
 
@@ -67,7 +70,7 @@ branding-src/frutix-logo.svg    — исходник логотипа
 - [ ] Меню загрузки показывает «FRUTIX 1.0 Citrus», а не «Debian» (UEFI и BIOS)
 - [ ] Live загружается в MATE, есть сеть и звук
 - [ ] `systemctl is-enabled bluetooth cups avahi-daemon ModemManager` → disabled
-- [ ] Calamares запускается с ярлыка, брендинг FRUTIX, 4 страницы выбора служб
+- [ ] Calamares запускается с ярлыка, брендинг FRUTIX, 5 страниц выбора (4 службы и офис)
 - [ ] Установка завершается без ошибок (лог: `/root/.cache/calamares/session.log`
       в Live, `/var/log/installer/` в цели)
 - [ ] Выбран Bluetooth → в установленной системе `systemctl is-enabled bluetooth` = enabled
